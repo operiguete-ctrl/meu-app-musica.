@@ -1,0 +1,52 @@
+// Código simplificado para a interface do App de Música
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MusicAppTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    MusicGeneratorScreen()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun MusicGeneratorScreen() {
+    var prompt by remember { mutableStateOf("") }
+    var status by remember { mutableStateOf("Aguardando comando...") }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "Criador de Música IA", style = MaterialTheme.typography.headlineMedium)
+        Spacer(modifier = Modifier.height(20.dp))
+        
+        TextField(
+            value = prompt,
+            onValueChange = { prompt = it },
+            label = { Text("Descreva sua música (ex: Rock dos anos 80)") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        
+        Spacer(modifier = Modifier.height(20.dp))
+        
+        Button(
+            onClick = { status = "Gerando música... Aguarde." },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("GERAR MP3")
+        }
+        
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(text = "Status: $status")
+    }
+}
